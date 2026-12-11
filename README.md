@@ -1,3 +1,3 @@
-© 2025 [Yevhen Shcherbyna/Modelary]. All rights reserved.
+© 2026 [Yevhen Shcherbyna/Modelary]. All rights reserved.
 Цей код є приватною власністю. Заборонено копіювання, 
 розповсюдження або модифікація без письмового дозволу.
