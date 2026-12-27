@@ -232,7 +232,19 @@
             <p class="note">The same run, closer. The camera circles the relief while the waves keep moving.</p>
         </section>
 
-        <section class="feature flip" id="live-edit" style="--tint:#081a4d;--span:7">
+        <section class="feature flip" id="cable-rack" style="--tint:#3a1f0b;--span:7">
+            <div class="text">
+                <h2>Follow every cable</h2>
+                <p>Cable Rack shows the model as one column: a node is a row, a connection is a coloured cable. Point at a row and everything it is not wired to fades. Each row can also show what its node gave last and how fast it runs.</p>
+            </div>
+            <a class="still" href="screenshots/07-cable-rack.png" aria-label="Open the full-size screenshot">
+                <img src="screenshots/07-cable-rack.webp" width="2880" height="1800" loading="lazy" decoding="async" alt="Cable Rack beside the canvas: ten nodes of a forest fire as rows with their values and speed, joined by coloured cables; on the canvas the fire on a map and as a 3D relief">
+            </a>
+            <video class="motion" src="screenshots/07-cable-rack.mp4" width="780" height="471" muted loop playsinline controls preload="metadata" aria-label="A cable is pulled from a row to an empty place and becomes a 3D view of the fire"></video>
+            <p class="note">A cable pulled out of Forest to an empty place becomes a 3D view of the fire. A second one brings it the colours of the map.</p>
+        </section>
+
+        <section class="feature" id="live-edit" style="--tint:#081a4d;--span:7">
             <div class="text">
                 <h2>Change the rule while it lives</h2>
                 <p>Open a node, edit its code, press Compile. The field is not reset: it goes on from where it was, under the new number.</p>
@@ -253,6 +265,18 @@
                 <img src="screenshots/03-full-screen.webp" width="2880" height="1800" loading="lazy" decoding="async" alt="A flock of glowing particles with long coloured trails filling the whole window">
             </a>
             <video class="motion" src="screenshots/03-full-screen.mp4" width="640" height="386" muted loop playsinline controls preload="metadata" aria-label="The flock in motion: streams of particles join, turn and part"></video>
+        </section>
+
+        <section class="feature flip" id="select" style="--tint:#4b1420;--span:7">
+            <div class="text">
+                <h2>Read and write any part of the field</h2>
+                <p>Draw a frame on a map and the cells inside it become data. Send them to a chart, a 3D view or a node of your own, and they follow the model step by step. It works the other way too: what arrives at its write port goes into the frame, and the model goes on from there.</p>
+            </div>
+            <a class="still" href="screenshots/08-select.png" aria-label="Open the full-size screenshot">
+                <img src="screenshots/08-select.webp" width="2880" height="1800" loading="lazy" decoding="async" alt="A reef grown by a reaction and diffusion model with a blue frame on its map; the cells of the frame stand beside it as a lit 3D relief">
+            </a>
+            <video class="motion" src="screenshots/08-select.mp4" width="780" height="495" muted loop playsinline controls preload="metadata" aria-label="A frame is drawn over a growing reef, then new seeds are written into it"></video>
+            <p class="note">A frame over a growing reef, seen up close in 3D. Then a generator writes new seeds into it, and the reef grows on from them.</p>
         </section>
 
         <section class="feature" id="time" style="--tint:#06352c;--span:7">
