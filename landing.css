@@ -1,0 +1,183 @@
+/* The landing page in both languages (index.html, ua/index.html). */
+* { margin: 0; padding: 0; box-sizing: border-box; min-width: 0; }
+
+:root {
+    --bg: #000;
+    --fg: #f4f3f8;
+    --soft: rgba(244, 243, 248, 0.74);
+    --line: rgba(244, 243, 248, 0.18);
+    --accent: #9e8cfc;
+    --side: max(5vw, 20px, calc((100vw - 1320px) / 2));
+    color-scheme: dark;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    background: var(--bg);
+    color: var(--fg);
+    font: 17px/1.6 Inter, "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+}
+
+img, video { display: block; width: 100%; height: auto; }
+a { color: inherit; }
+a:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+h1, h2 { font-weight: 600; letter-spacing: -0.03em; text-wrap: balance; }
+
+/* ── The first screen: a flock that runs in the page ── */
+.hero {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: 0 var(--side);
+}
+
+.hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+/* The words stay readable whatever flies behind them. */
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(to top, var(--bg), rgba(0, 0, 0, 0) 34%),
+        linear-gradient(to bottom, rgba(0, 0, 0, 0.72), rgba(0, 0, 0, 0) 130px),
+        radial-gradient(ellipse 72% 80% at 16% 78%, rgba(0, 0, 0, 0.94) 30%, rgba(0, 0, 0, 0) 78%);
+    pointer-events: none;
+}
+
+.hero > :not(canvas) { position: relative; z-index: 1; }
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    padding: 22px 0;
+    font-size: 15px;
+}
+
+nav a { flex: none; text-decoration: none; padding: 10px 0; }
+nav a:not(.brand):hover { text-decoration: underline; text-underline-offset: 5px; }
+.brand { display: flex; align-items: center; gap: 10px; margin-right: auto; font-size: 18px; font-weight: 600; }
+
+.hero-text { margin-top: auto; max-width: 780px; padding-top: 40px; }
+h1 { font-size: clamp(2.7rem, 7.4vw, 5.6rem); line-height: 1; }
+.hero-text p { margin-top: 24px; max-width: 35rem; font-size: clamp(1.05rem, 1.6vw, 1.25rem); color: var(--soft); }
+
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; margin-top: 32px; }
+
+.button {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 0 24px;
+    border-radius: 8px;
+    background: var(--fg);
+    color: var(--bg);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.button:hover { background: #fff; }
+.soon { color: var(--soft); }
+
+.rule {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 32px;
+    margin: 48px 0 36px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+    font-size: 15px;
+    color: var(--soft);
+}
+
+.rule label { display: flex; align-items: center; gap: 14px; color: var(--fg); }
+.rule input { width: min(220px, 40vw); height: 32px; accent-color: var(--fg); }
+
+/* ── A feature: the picture, the motion over its corner, the words around them ── */
+.feature {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-rows: auto auto 1fr;
+    column-gap: 24px;
+    padding: clamp(72px, 9vw, 136px) var(--side);
+    background: var(--tint);
+}
+
+h2 { font-size: clamp(2rem, 3.4vw, 3rem); line-height: 1.06; }
+.text p { margin-top: 20px; color: var(--soft); }
+.text { grid-area: 1 / 1 / 2 / 5; padding-bottom: 44px; }
+.still { grid-area: 1 / 5 / 3 / 13; align-self: start; }
+.motion { grid-area: 2 / 1 / 4 / span var(--span); z-index: 1; align-self: start; }
+.note { grid-area: 3 / calc(var(--span) + 1) / 4 / 13; padding: 32px 0 0 16px; max-width: 34rem; font-size: 19px; line-height: 1.5; }
+
+.flip .text { grid-column: 9 / 13; }
+.flip .still { grid-column: 1 / 9; }
+.flip .motion { grid-column: calc(13 - var(--span)) / 13; }
+.flip .note { grid-column: 1 / calc(13 - var(--span)); padding: 32px 16px 0 0; }
+
+.still img, .motion { border-radius: 10px; box-shadow: 0 0 0 1px var(--line), 0 30px 70px rgba(0, 0, 0, 0.45); }
+.still img { transition: transform 0.4s ease; }
+.still:hover img { transform: translateY(-4px); }
+
+/* Full screen is shown at full width. */
+.wide { padding-top: 0; }
+.wide .still { grid-area: 1 / 1 / 2 / 13; margin: 0 calc(-1 * var(--side)); }
+.wide .still img { border-radius: 0; box-shadow: none; }
+.wide .text { grid-area: 2 / 1 / 3 / 6; padding: 56px 0 0; }
+.wide .motion { grid-area: 2 / 7 / 3 / 13; margin-top: -110px; }
+
+/* ── What is under it, and the way in ── */
+.facts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 40px 56px;
+    padding: clamp(72px, 9vw, 128px) var(--side) 0;
+}
+
+.facts h3 { font-size: 22px; line-height: 1.25; letter-spacing: -0.015em; }
+.facts p { margin-top: 10px; color: var(--soft); }
+
+.end { padding: clamp(80px, 10vw, 150px) var(--side) clamp(64px, 8vw, 110px); }
+.end h2 { max-width: 15em; font-size: clamp(2.2rem, 5vw, 4rem); line-height: 1.03; }
+
+footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 24px;
+    margin: 0 var(--side);
+    padding: 24px 0 32px;
+    border-top: 1px solid var(--line);
+    font-size: 15px;
+    color: var(--soft);
+}
+
+@media (max-width: 860px) {
+    .feature { display: flex; flex-direction: column; gap: 24px; }
+    .text, .wide .text { padding: 0; }
+    .wide { padding-top: clamp(72px, 9vw, 136px); }
+    .wide .motion { margin-top: 0; }
+    .motion { align-self: stretch; }
+    /* The words take the whole width here, so the veil does too. */
+    .hero::after { background: linear-gradient(to bottom, rgba(0, 0, 0, 0.72), rgba(0, 0, 0, 0) 130px), linear-gradient(to top, var(--bg), rgba(0, 0, 0, 0.72) 55%, rgba(0, 0, 0, 0) 85%); }
+    .note, .flip .note { padding: 0; font-size: 17px; }
+    .facts { grid-template-columns: minmax(0, 1fr); }
+    nav { gap: 20px; }
+}
+
+@media (max-width: 400px) {
+    nav { gap: 12px; font-size: 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .still img { transition: none; }
+}

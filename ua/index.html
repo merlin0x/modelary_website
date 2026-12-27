@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modelary — тут оживають ваші моделі</title>
+    <meta name="description" content="Modelary — платформа для роботи зі складними системами та їхнього дослідження: складайте модель як граф, змінюйте правила, поки вона працює, повертайтеся в часі, порівнюйте серії запусків. Незабаром.">
+    <meta property="og:title" content="Modelary — тут оживають ваші моделі">
+    <meta property="og:description" content="Складайте модель як граф, змінюйте правила, поки вона працює, повертайтеся в часі, порівнюйте серії запусків. Незабаром.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://modelary.com/ua/">
+    <meta property="og:locale" content="uk_UA">
+    <meta property="og:image" content="https://modelary.com/screenshots/01-model-graph.png">
+    <meta name="color-scheme" content="dark">
+    <link rel="canonical" href="https://modelary.com/ua/">
+    <link rel="alternate" hreflang="en" href="https://modelary.com/">
+    <link rel="alternate" hreflang="uk" href="https://modelary.com/ua/">
+    <link rel="alternate" hreflang="x-default" href="https://modelary.com/">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='%23e8e8e8' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%23e8e8e8'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="../landing.css">
+</head>
+<body id="top">
+    <header class="hero">
+        <canvas id="flock" aria-hidden="true"></canvas>
+        <nav aria-label="Головне меню">
+            <a class="brand" href="#top">
+                <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="8" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="11" cy="11" r="2.8" fill="currentColor"/></svg>
+                Modelary
+            </a>
+            <a href="#graph">Можливості</a>
+            <a href="../demos.html" hreflang="en">Живі демо</a>
+            <a href="../" hreflang="en" lang="en" aria-label="EN, in English">EN</a>
+        </nav>
+        <div class="hero-text">
+            <h1>Тут оживають ваші моделі</h1>
+            <p>Modelary — платформа для роботи зі складними системами та їхнього дослідження. Складіть модель як граф, змінюйте її правила, поки вона працює, і одразу дивіться, що з цього виходить.</p>
+            <div class="actions">
+                <a class="button" href="../demos.html" hreflang="en">Відкрити живі демо</a>
+                <span class="soon">Застосунок вийде незабаром</span>
+            </div>
+        </div>
+        <div class="rule">
+            <span>Ця зграя — модель, що працює просто на сторінці: кожен повертає туди, куди летять сусіди. Проведіть крізь неї вказівником.</span>
+            <label for="noise">Шум <input id="noise" type="range" min="0" max="1" step="0.01" value="0.12"></label>
+        </div>
+    </header>
+
+    <main>
+        <section class="feature" id="graph" style="--tint:#1c1248;--span:6">
+            <div class="text">
+                <h2>Модель — це граф, який видно</h2>
+                <p>Правило, ґратка, кольори, карта й графік — усе це вузли. З’єднайте їх, і працює вся система. Тут камінь б’є ножиці, ножиці ріжуть папір, папір накриває камінь, і з одного цього правила самі виростають спіралі.</p>
+            </div>
+            <a class="still" href="../screenshots/01-model-graph.png" aria-label="Відкрити знімок у повному розмірі">
+                <img src="../screenshots/01-model-graph.webp" width="2880" height="1800" loading="lazy" decoding="async" alt="Вікно Modelary: з’єднані дротами вузли моделі «камінь, ножиці, папір», пласка карта, три криві та 3D-рельєф спіралей">
+            </a>
+            <video class="motion" src="../screenshots/01-model-graph.mp4" width="600" height="468" muted loop playsinline controls preload="metadata" aria-label="3D-рельєф триколірних спіралей, який облітає камера"></video>
+            <p class="note">Той самий запуск зблизька. Камера облітає рельєф, а хвилі біжать далі.</p>
+        </section>
+
+        <section class="feature flip" id="cable-rack" style="--tint:#3a1f0b;--span:7">
+            <div class="text">
+                <h2>Простежте за кожним кабелем</h2>
+                <p>Cable Rack показує модель одним стовпчиком: вузол — це ряд, з’єднання — кольоровий кабель. Наведіть на ряд, і все, що з ним не з’єднано, потьмяніє. Ряд може показувати й останнє значення свого вузла та його швидкість.</p>
+            </div>
+            <a class="still" href="../screenshots/07-cable-rack.png" aria-label="Відкрити знімок у повному розмірі">
+                <img src="../screenshots/07-cable-rack.webp" width="2880" height="1800" loading="lazy" decoding="async" alt="Cable Rack поруч із полотном: десять вузлів лісової пожежі рядами, зі значеннями та швидкістю, з’єднані кольоровими кабелями; на полотні пожежа на карті та як 3D-рельєф">
+            </a>
+            <video class="motion" src="../screenshots/07-cable-rack.mp4" width="780" height="471" muted loop playsinline controls preload="metadata" aria-label="Кабель тягнуть із ряду на порожнє місце, і він стає 3D-видом пожежі"></video>
+            <p class="note">Кабель, витягнутий із Forest на порожнє місце, стає 3D‑видом пожежі. Другий кабель дає йому кольори карти.</p>
+        </section>
+
+        <section class="feature" id="live-edit" style="--tint:#081a4d;--span:7">
+            <div class="text">
+                <h2>Змінюйте правило, поки модель живе</h2>
+                <p>Відкрийте вузол, змініть код, натисніть Compile. Поле не починається спочатку: воно живе далі з того самого місця, уже з новим числом.</p>
+            </div>
+            <a class="still" href="../screenshots/02-live-edit.png" aria-label="Відкрити знімок у повному розмірі">
+                <img src="../screenshots/02-live-edit.webp" width="2880" height="1800" loading="lazy" decoding="async" alt="Відкритий код вузла Lenia поруч із графом і його 3D-рельєфом">
+            </a>
+            <video class="motion" src="../screenshots/02-live-edit.mp4" width="960" height="480" muted loop playsinline controls preload="metadata" aria-label="Число в коді змінюють і компілюють, після чого полем розростаються сяйливі колонії"></video>
+            <p class="note">У цьому світі Lenia одне число, допуск, зростає з 0,015 до 0,0185. Кілька самотніх істот стають колоніями, що заповнюють усе поле.</p>
+        </section>
+
+        <section class="feature wide" id="full-screen" style="--tint:#000;--span:6">
+            <div class="text">
+                <h2>Віддайте картині весь екран</h2>
+                <p>Натисніть Q, і граф відійде вбік. Наближайте, переходьте між віджетами стрілками, а модель працюватиме далі.</p>
+            </div>
+            <a class="still" href="../screenshots/03-full-screen.png" aria-label="Відкрити знімок у повному розмірі">
+                <img src="../screenshots/03-full-screen.webp" width="2880" height="1800" loading="lazy" decoding="async" alt="Зграя сяйливих частинок із довгими кольоровими слідами на все вікно">
+            </a>
+            <video class="motion" src="../screenshots/03-full-screen.mp4" width="640" height="386" muted loop playsinline controls preload="metadata" aria-label="Зграя в русі: потоки частинок сходяться, повертають і розходяться"></video>
+        </section>
+
+        <section class="feature flip" id="select" style="--tint:#4b1420;--span:7">
+            <div class="text">
+                <h2>Читайте й змінюйте будь‑яку частину поля</h2>
+                <p>Обведіть рамкою ділянку карти, і клітинки в ній стануть даними. Передайте їх на графік, у 3D‑вид чи у власний вузол, і вони оновлюватимуться з кожним кроком моделі. Працює й навпаки: те, що приходить на порт write, записується в рамку, і модель іде далі вже звідти.</p>
+            </div>
+            <a class="still" href="../screenshots/08-select.png" aria-label="Відкрити знімок у повному розмірі">
+                <img src="../screenshots/08-select.webp" width="2880" height="1800" loading="lazy" decoding="async" alt="Риф, вирощений моделлю реакції та дифузії, із синьою рамкою на карті; клітинки з рамки стоять поруч освітленим 3D-рельєфом">
+            </a>
+            <video class="motion" src="../screenshots/08-select.mp4" width="780" height="495" muted loop playsinline controls preload="metadata" aria-label="На рифі, що росте, малюють рамку, а потім записують у неї нове насіння"></video>
+            <p class="note">Рамка на рифі, що росте, і її клітинки зблизька в 3D. Потім генератор записує в неї нове насіння, і риф росте далі вже з нього.</p>
+        </section>
+
+        <section class="feature" id="time" style="--tint:#06352c;--span:7">
+            <div class="text">
+                <h2>Поверніться до будь‑якого кроку</h2>
+                <p>Запишіть запуск і перетягніть повзунок часу на потрібну мить. Ставте контрольні точки, малюйте на карті пензлем і зберігайте відгалуження з будь‑якого записаного кроку.</p>
+            </div>
+            <a class="still" href="../screenshots/04-model-time.png" aria-label="Відкрити знімок у повному розмірі">
+                <img src="../screenshots/04-model-time.webp" width="2880" height="1800" loading="lazy" decoding="async" alt="Лісова пожежа за намальованою протипожежною смугою, три контрольні точки й шкала часу на кроці 90">
+            </a>
+            <video class="motion" src="../screenshots/04-model-time.mp4" width="1080" height="592" muted loop playsinline controls preload="metadata" aria-label="Малюють протипожежну смугу, вогонь обходить її, а потім шкала часу відмотує все до іскри"></video>
+            <p class="note">Протипожежна смуга, намальована від руки, одна іскра, і вогонь іде в обхід. Потім повзунок відмотує час на початок.</p>
+        </section>
+
+        <section class="feature flip" id="series" style="--tint:#262b38;--span:7">
+            <div class="text">
+                <h2>Запустіть серію, порівняйте криві</h2>
+                <p>Задайте значення параметра й кількість повторів для кожного. Modelary виконає всі запуски й збереже кожен рядок, а Results малюватиме криві, щойно надходитимуть дані.</p>
+            </div>
+            <a class="still" href="../screenshots/05-results.png" aria-label="Відкрити знімок у повному розмірі">
+                <img src="../screenshots/05-results.webp" width="2880" height="1800" loading="lazy" decoding="async" alt="Results: криві кількості хворих, забарвлені за вентиляцією, над таблицею записаних рядків">
+            </a>
+            <video class="motion" src="../screenshots/05-results.mp4" width="800" height="405" muted loop playsinline controls preload="metadata" aria-label="Криві серії з’являються рівень за рівнем, від найвищого піка до найпологішого"></video>
+            <p class="note">Спалах хвороби в кімнаті за шести рівнів вентиляції. Що більше свіжого повітря, то нижчий і пізніший пік.</p>
+        </section>
+
+        <section class="feature" id="screens" style="--tint:#45103f;--span:5">
+            <div class="text">
+                <h2>Уся історія на одному екрані</h2>
+                <p>Screens ставить віджети моделі поруч, і вони оновлюються, поки вона працює. Граф лишається збоку, готовий до наступної зміни.</p>
+            </div>
+            <a class="still" href="../screenshots/06-screens.png" aria-label="Відкрити знімок у повному розмірі">
+                <img src="../screenshots/06-screens.webp" width="2880" height="1800" loading="lazy" decoding="async" alt="Шість живих віджетів моделі спалаху на панелі Screens поруч із графом">
+            </a>
+            <video class="motion" src="../screenshots/06-screens.mp4" width="640" height="748" muted loop playsinline controls preload="metadata" aria-label="Спалах шириться в усіх шести віджетах одночасно"></video>
+            <p class="note">Один спалах із шести боків: люди, спільне повітря, частки здорових, хворих та імунних, місця, де люди захворіли, нові випадки й репродуктивне число.</p>
+        </section>
+
+        <section class="facts" aria-label="Як це влаштовано">
+            <div>
+                <h3>Python поруч із JavaScript</h3>
+                <p>Кожен вузол має свою мову: JavaScript, Python або WebAssembly. В одному графі вони працюють разом.</p>
+            </div>
+            <div>
+                <h3>Модель — це тека</h3>
+                <p>Її вузли, розташування й записи — звичайні файли, тож вона йде в Git і до колеги такою, як є.</p>
+            </div>
+            <div>
+                <h3>Те саме зерно — той самий запуск</h3>
+                <p>Випадкові числа беруться із зерна (seed), збереженого разом із моделлю, тож результат можна повторити й перевірити.</p>
+            </div>
+        </section>
+
+        <section class="end">
+            <h2>Спробуйте три моделі в браузері, поки застосунок у дорозі</h2>
+            <div class="actions">
+                <a class="button" href="../demos.html" hreflang="en">Відкрити живі демо</a>
+                <span class="soon">Демо поки що англійською</span>
+                <a href="mailto:support@modelary.com">support@modelary.com</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <span>© <span id="year"></span> Modelary</span>
+        <span>Усі знімки й записи на цій сторінці зроблено в застосунку.</span>
+    </footer>
+
+    <script src="../landing.js"></script>
+</body>
+</html>
