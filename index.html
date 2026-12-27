@@ -56,6 +56,10 @@
             </a>
             <video class="motion" src="screenshots/01-model-graph.mp4" width="600" height="468" muted loop playsinline controls preload="metadata" aria-label="The 3D relief of three-coloured spirals turning while the camera circles it"></video>
             <p class="note">The same run, closer. The camera circles the relief while the waves keep moving.</p>
+            <div class="model">
+                <h3>The model: rock, paper, scissors</h3>
+                <p>One of three kinds holds every cell of the field. Once seven cells of the kind that beats it gather nearby, the cell goes over to them. The wins run in a circle, so there is no final winner: the kinds chase one another, and the chase winds into spirals. It happens in nature too: three strains of the gut bacterium E. coli push one another out in a circle, and that is how they live together on one surface.</p>
+            </div>
         </section>
 
         <section class="feature flip" id="cable-rack" style="--tint:#3a1f0b;--span:7">
@@ -68,6 +72,10 @@
             </a>
             <video class="motion" src="screenshots/07-cable-rack.mp4" width="780" height="471" muted loop playsinline controls preload="metadata" aria-label="A cable is pulled from a row to an empty place and becomes a 3D view of the fire"></video>
             <p class="note">A cable pulled out of Forest to an empty place becomes a 3D view of the fire. A second one brings it the colours of the map.</p>
+            <div class="model">
+                <h3>The model: a forest fire</h3>
+                <p>The field is a forest: trees stand on 72% of the cells, the rest is bare ground. In one step every burning neighbour sets a tree on fire with a chance of 30%. A tree burns for four steps, then smoulders and turns to ash. The map shows the ring of fire spreading from the spark, and the chart counts how much of the forest stands, burns and is gone.</p>
+            </div>
         </section>
 
         <section class="feature" id="live-edit" style="--tint:#081a4d;--span:7">
@@ -80,6 +88,26 @@
             </a>
             <video class="motion" src="screenshots/02-live-edit.mp4" width="960" height="480" muted loop playsinline controls preload="metadata" aria-label="A number in the code is changed and compiled, then glowing colonies spread over the field"></video>
             <p class="note">In this Lenia world one number, the tolerance, goes from 0.015 to 0.0185. A few lone creatures become colonies that fill the field.</p>
+            <div class="model">
+                <h3>The model: Lenia, a smooth Game of Life</h3>
+                <p>In Conway’s Game of Life a cell is either alive or dead. In Lenia, invented by Bert Chan, it can be partly alive. Its fate depends on how crowded the ring around it is: near the crowd it likes best a cell grows, far from it a cell fades. The tolerance is how far off life still goes on. While it is small, only lone creatures drift over the field; with a larger one they spread.</p>
+            </div>
+        </section>
+
+        <section class="feature flip" id="states" style="--tint:#33124a;--span:7">
+            <div class="text">
+                <h2>Control a model through its states</h2>
+                <p>What a node keeps from step to step is its state: a field, a counter, a setting. Give a state a slider, pin it to the controls of the model, and move it while the model runs. The very next step uses the new value.</p>
+            </div>
+            <a class="still" href="screenshots/09-states.png" aria-label="Open the full-size screenshot">
+                <img src="screenshots/09-states.webp" width="2880" height="1800" loading="lazy" decoding="async" alt="A slime mould model: a network of glowing paths between pieces of food, a curve of the share of the field under paths, and four pinned sliders on the right">
+            </a>
+            <video class="motion" src="screenshots/09-states.mp4" width="780" height="471" muted loop playsinline controls preload="metadata" aria-label="The slider Looks ahead is dragged to the right and back, and the network of paths rebuilds itself"></video>
+            <p class="note">Four pinned sliders of a slime mould. Move Looks ahead, and the network takes itself apart and grows into another one.</p>
+            <div class="model">
+                <h3>The model: a slime mould</h3>
+                <p>Sixteen thousand grains crawl over a field and leave a trail. Each one smells the trail at three points ahead of itself, turns to where it is strongest and moves on. The trail spreads and fades, so only busy paths remain; the bright knots between them are food. Now and then a grain starts anew somewhere else, which keeps the network alive. No grain knows about the network, it grows by itself. The farther the grains look ahead, the broader and looser the paths. Jeff Jones described this rule in 2010 after a living slime mould. In an experiment of the same year such a mould joined pieces of food laid out like 36 cities around Tokyo, and its network proved about as good as the real railway.</p>
+            </div>
         </section>
 
         <section class="feature wide" id="full-screen" style="--tint:#000;--span:6">
@@ -91,6 +119,10 @@
                 <img src="screenshots/03-full-screen.webp" width="2880" height="1800" loading="lazy" decoding="async" alt="A flock of glowing particles with long coloured trails filling the whole window">
             </a>
             <video class="motion" src="screenshots/03-full-screen.mp4" width="640" height="386" muted loop playsinline controls preload="metadata" aria-label="The flock in motion: streams of particles join, turn and part"></video>
+            <div class="model">
+                <h3>The model: a flock without a leader</h3>
+                <p>Three thousand particles fly at the same speed. At every step each one turns towards the mean heading of its neighbours, with a small error; the colour shows where it is flying. Nobody leads, yet with a small error the flock finds a common course by itself, and with a large one it falls apart. This is the model of Tamás Vicsek from 1995. <a href="#top">The flock at the top of the page</a> lives by the same rule: move its Noise slider.</p>
+            </div>
         </section>
 
         <section class="feature flip" id="select" style="--tint:#4b1420;--span:7">
@@ -103,9 +135,29 @@
             </a>
             <video class="motion" src="screenshots/08-select.mp4" width="780" height="495" muted loop playsinline controls preload="metadata" aria-label="A frame is drawn over a growing reef, then new seeds are written into it"></video>
             <p class="note">A frame over a growing reef, seen up close in 3D. Then a generator writes new seeds into it, and the reef grows on from them.</p>
+            <div class="model">
+                <h3>The model: a growing reef</h3>
+                <p>Every cell holds food and coral, and both slowly spread to the cells around. Coral eats the food and grows, the food slowly comes back everywhere, and the coral just as slowly dies away. That is enough for rings and curved branches to grow out of a few seeds. These are the equations of Gray and Scott. Spots and stripes on the skin of animals may come about in a similar way, an idea of Alan Turing.</p>
+            </div>
         </section>
 
-        <section class="feature" id="time" style="--tint:#06352c;--span:7">
+        <section class="feature" id="data" style="--tint:#0f3140;--span:7">
+            <div class="text">
+                <h2>Hold a model against real data</h2>
+                <p>Tables and fields wait in the Data Library. Drag a file onto the canvas and it becomes a node; wire it to the model, and measured and computed lie on the same chart.</p>
+            </div>
+            <a class="still" href="screenshots/10-data.png" aria-label="Open the full-size screenshot">
+                <img src="screenshots/10-data.webp" width="2880" height="1800" loading="lazy" decoding="async" alt="A table from the Data Library wired to a model of hares and lynxes; on three charts the dashed measured line runs beside the blue curve of the model">
+            </a>
+            <video class="motion" src="screenshots/10-data.mp4" width="780" height="472" muted loop playsinline controls preload="metadata" aria-label="A CSV file is dragged onto the canvas and wired to the model, then one slider brings the curve onto the measured line"></video>
+            <p class="note">Twenty years of fur records land on the canvas. Then one slider brings the curve of the model onto them.</p>
+            <div class="model">
+                <h3>The model: hares and lynxes</h3>
+                <p>Hares multiply, lynxes catch them and multiply on them, and without hares the lynxes die out. That is all there is to the model of Lotka and Volterra, now a hundred years old, and yet waves come out of it: the hares rise first, the lynxes follow, then both fall. The dashed line is measured: thousands of pelts from the records of the Hudson’s Bay Company, 1900 to 1920. The blue curve knows only the first year and four numbers, and still meets both peaks. Between the peaks it misses: there were more hares than the model expects.</p>
+            </div>
+        </section>
+
+        <section class="feature flip" id="time" style="--tint:#06352c;--span:7">
             <div class="text">
                 <h2>Go back to any step</h2>
                 <p>Record a run and drag the time bar to the moment you want to look at. Keep checkpoints, draw on the map with a brush, and save a branch from any recorded step.</p>
@@ -115,9 +167,13 @@
             </a>
             <video class="motion" src="screenshots/04-model-time.mp4" width="1080" height="592" muted loop playsinline controls preload="metadata" aria-label="A firebreak is drawn, the fire spreads around it, then the time bar rewinds it to the spark"></video>
             <p class="note">A firebreak drawn by hand, one spark, and the fire goes around it. Then the slider winds time back to the start.</p>
+            <div class="model">
+                <h3>The model: the same fire, now with a firebreak</h3>
+                <p>The rule is the one of the fire <a href="#cable-rack">above</a>. A firebreak is a line of cells that never catch fire, so the fire has to look for a way around. The line is drawn with a brush right on the map, and the spark goes wherever you are curious to see it. Return to the checkpoint before the spark, draw another line and compare how much of the forest survives.</p>
+            </div>
         </section>
 
-        <section class="feature flip" id="series" style="--tint:#262b38;--span:7">
+        <section class="feature" id="series" style="--tint:#262b38;--span:7">
             <div class="text">
                 <h2>Run a series, compare the curves</h2>
                 <p>Give a parameter its values and say how many times to repeat each. Modelary runs them all, keeps every row, and Results draws the curves as they come in.</p>
@@ -127,6 +183,26 @@
             </a>
             <video class="motion" src="screenshots/05-results.mp4" width="800" height="405" muted loop playsinline controls preload="metadata" aria-label="The curves of the series appear level by level, from the highest peak to the flattest"></video>
             <p class="note">An outbreak in a room at six levels of ventilation. The more fresh air, the lower and later the peak.</p>
+            <div class="model">
+                <h3>The model: an infection in the air</h3>
+                <p>A thousand people wander about a room. The ill breathe the infection out, the air carries it, and ventilation clears a part of it at every step. The more of it there is around a healthy person, the more likely they are to fall ill; after the illness they are immune. Only ventilation changes in the series: six values from 0.02 to 0.3, three runs of each, because chance falls differently every time. Every curve is one run.</p>
+            </div>
+        </section>
+
+        <section class="feature flip" id="app" style="--tint:#0b2f52;--span:7">
+            <div class="text">
+                <h2>Give your model an app</h2>
+                <p>Press Customize in Results and lay out a page of your own in plain HTML: headings, sliders, numbers, live charts. Someone who has never seen the graph can ask the model a question and get an answer.</p>
+            </div>
+            <a class="still" href="screenshots/11-app.png" aria-label="Open the full-size screenshot">
+                <img src="screenshots/11-app.webp" width="2880" height="1800" loading="lazy" decoding="async" alt="An app filling the window: the question How much fresh air does this room need, a slider, the answer 0.20, a landscape of the outbreak with its top in hot colours, and curves with a dashed limit">
+            </a>
+            <video class="motion" src="screenshots/11-app.mp4" width="780" height="452" muted loop playsinline controls preload="metadata" aria-label="The slider of the limit is dragged; the answer, the colours of the landscape and the line on the chart follow it"></video>
+            <p class="note">Say how many people may be ill at once, and the app answers how much ventilation is enough. Whatever rises above your limit turns hot.</p>
+            <div class="model">
+                <h3>The model: the same room, one question</h3>
+                <p>The app reads the series <a href="#series">above</a>: eighteen recorded runs, six levels of ventilation, three runs of each. A level is enough when none of its runs went over your limit, and the app names the lowest such level. The landscape shows them all at once: time goes to the right, ventilation grows towards you, height is the number of people ill, on average over three runs. With a limit of 300 the answer is 0.2. With 100 no level of the series is enough, and the app says so.</p>
+            </div>
         </section>
 
         <section class="feature" id="screens" style="--tint:#45103f;--span:5">
@@ -139,6 +215,10 @@
             </a>
             <video class="motion" src="screenshots/06-screens.mp4" width="640" height="748" muted loop playsinline controls preload="metadata" aria-label="The outbreak spreads in all six widgets at once"></video>
             <p class="note">One outbreak seen six ways: people, the air they share, the shares of healthy, ill and immune, where people fell ill, new cases, and the reproduction number.</p>
+            <div class="model">
+                <h3>The model: the same infection, seen six ways</h3>
+                <p>People, air and illness behave as in the series <a href="#series">above</a>. The reproduction number says how many people one ill person infects on average: while it is above one the outbreak grows, below one it dies down. The relief of the air shows where the infection is strongest now, and the map next to it where people have already fallen ill.</p>
+            </div>
         </section>
 
         <section class="facts" aria-label="Under the hood">
@@ -158,6 +238,20 @@
 
         <section class="end">
             <h2>Try three models in your browser while the app is on its way</h2>
+            <div class="facts">
+                <div>
+                    <h3>Lenia</h3>
+                    <p>One creature drifts over the field and keeps its shape. Raise Growth μ a little and it melts away. Take it down to the end and life fills the whole field.</p>
+                </div>
+                <div>
+                    <h3>Active Matter</h3>
+                    <p>Two thousand particles move by themselves and slow down where it is crowded. Nothing draws them together, yet they gather in dense clumps once the slider Slowdown λ is high enough.</p>
+                </div>
+                <div>
+                    <h3>SIR on a Field</h3>
+                    <p>The ill leave the infection around them, it spreads, and the healthy catch it. The blue ones have not been ill yet, the red are ill, the green have recovered.</p>
+                </div>
+            </div>
             <div class="actions">
                 <a class="button" href="demos.html">See the live demos</a>
                 <a href="mailto:support@modelary.com">support@modelary.com</a>
